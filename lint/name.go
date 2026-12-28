@@ -72,6 +72,9 @@ func Name(name string, initialisms map[string]bool) (should string) {
 			// All the common initialisms are ASCII,
 			// so we can replace the bytes exactly.
 			copy(runes[w:], []rune(u))
+		} else if word == "Ids" || (w > 0 && word == "ids") {
+			// Keep the plural suffix lowercase unless IDS was explicitly configured.
+			copy(runes[w:i], []rune("IDs"))
 		} else if w > 0 && strings.ToLower(word) == word {
 			// already all lowercase, and not the first word, so uppercase the first character.
 			runes[w] = unicode.ToUpper(runes[w])
